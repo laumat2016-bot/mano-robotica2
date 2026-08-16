@@ -1,0 +1,35 @@
+Para que cualquier persona pueda descargarlo y probar la mano robótica, 
+solo tenés que pasarle el enlace de tu repositorio. 
+Los comandos exactos que esa persona debe escribir en su PowerShell de Windows son:powershell# 1. 
+Descargar todo el proyecto de forma automática
+
+git clone https://github.com/coronelac-ux/mano-robotica-lauti.git
+
+# 2. Entrar a la carpeta que se acaba de crear
+
+cd mano-robotica-lauti
+
+Usa el código con precaución.A partir de ahí, solo debe seguir los pasos 
+que le dejamos escritos en la portada de tu GitHub (crear el entorno virtual 
+o compilarlo con Docker).
+Con esto, completamos con éxito todo el circuito: empaquetamos el proyecto en limpio, 
+configuramos Docker y lo subimos de manera profesional a internet.
+
+Sin embargo, para que no tengan ninguna sorpresa desagradable, 
+hay dos detalles muy importantes que la otra persona debe cumplir
+en su computadora antes de que el robot se mueva:1. El código de Arduino debe estar cargado en la placa
+Tu repositorio de GitHub guarda el código de Python y el archivo de Arduino (en la carpeta Arduino), 
+pero Docker no puede programar el chip del Arduino de forma automática.
+La otra persona debe abrir el código de la carpeta Arduino con el programa Arduino IDE en su computadora física.
+Debe conectar la placa por USB y darle al botón de Subir/Cargar código.Esto se hace una sola vez.2. 
+El truco de la Cámara Web (Si usan la opción de Docker)Como tu proyecto usa MediaPipe, 
+el script de Python necesita usar obligatoriamente la cámara web de la computadora para rastrear los dedos de la mano.
+Si corren el proyecto directo en Windows, la cámara se va a prender sola sin hacer nada extra.
+Si eligen correrlo adentro de Docker, 
+los contenedores por seguridad vienen bloqueados y no pueden ver la cámara web de la computadora.
+Para que Docker pueda usar la cámara web en Windows, la otra persona tendrá que ejecutar el contenedor agregando una configuración que le comparta los privilegios de video, usando este comando exacto en su consola:
+powershelldocker 
+
+run -it --privileged --device=/dev/video0 mano-robotica-app
+
+

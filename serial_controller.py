@@ -13,27 +13,14 @@ class SerialController:
         if self.enabled and self.port:
             self.connect()
 
- ### Comentada por la version que solo funciona con windows #######
- #   def find_arduino_port(self):
- #       ports = serial.tools.list_ports.comports()
- #       for p in ports:
- #           if any(keyword in p.description.upper() for keyword in ["ARDUINO", "CH340", "FTDI", "USB-SERIAL", "CP210"]):
- #               return p.device
- #       return ports[0].device if ports else None
-
     def find_arduino_port(self):
         ports = serial.tools.list_ports.comports()
         for p in ports:
-            # Pasa a mayúsculas descripción y nombre del dispositivo para comparar fácil
             desc_upper = p.description.upper()
-            device_upper = p.device.upper()
-            
-            # Busca palabras clave en la descripción (Windows) o en el nombre del puerto (Linux)
-            if any(k in desc_upper for k in ["ARDUINO", "CH340", "FTDI", "USB-SERIAL", "CP210"]) or \
-               any(k in device_upper for k in ["TTYUSB", "TTYACM"]):
+            keywords = ["ARDUINO", "CH340", "FTDI", "USB-SERIAL", "CP210"]
+            if any(k in desc_upper for k in keywords):
                 return p.device
         return ports[0].device if ports else None
-
 
     def connect(self):
         try:

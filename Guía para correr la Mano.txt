@@ -1,0 +1,27 @@
+Guía para correr la Mano Robótica en WindowsCopia 
+Instalar Python: Asegurate de tener instalado Python 3.12 en tu Windows.
+Cargar el Arduino: Abre la carpeta Arduino de este proyecto con el programa Arduino IDE
+sube el código a tu placa Arduino por USB.
+Descargar el proyecto: 
+
+Abre el PowerShell de Windows y ejecuta:powershell
+
+git clone https://github.com
+
+cd mano-robotica-lauti
+
+Crear el entorno virtual de Python:powershell
+
+python -m venv .venv
+
+Activar el entorno virtual:powershell
+
+.venv\Scripts\actívate
+
+Instalar las librerías necesarias:powershell
+
+pip install -r requirements.txt
+
+Ejecutar el programa principal: (Con el Arduino conectado por USB)powershellpython main.py
+
+¡Y listo!
